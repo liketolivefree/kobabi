@@ -94,7 +94,7 @@ proxy-providers:
       url: https://www.gstatic.com/generate_204
       timeout: 5000
     exclude-type: ss|http|trojan|vmess|https|anytls|tuic|socks4|socks5|hysteria2
-    exclude-filter: TUR|FRA|GBR|JPN|KOR|SGP|TWN
+    exclude-filter: TUR|JPN|KOR|SGP|TWN
     override:
       udp: true
       skip-cert-verify: false
@@ -109,20 +109,7 @@ proxy-providers:
       url: https://www.gstatic.com/generate_204
       timeout: 5000
     exclude-type: ss|http|trojan|vmess|https|anytls|tuic|socks4|socks5|hysteria2
-    exclude-filter: TR|IR|CN|CA|FR|GB|HK|JP|KR|SG
-    override:
-      udp: true
-      skip-cert-verify: false
-  z:
-    type: http
-    url: https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/main/config/reality/reality.yaml
-    interval: 3600
-    path: ./proxy-providers/z.yaml
-    health-check:
-      enable: true
-      interval: 600
-      url: https://www.gstatic.com/generate_204
-      timeout: 5000
+    exclude-filter: TR|IR|CN|CA|HK|JP|KR|SG
     override:
       udp: true
       skip-cert-verify: false
@@ -135,7 +122,6 @@ proxy-groups:
       - q
       - l
       - w
-      - z
   - name: MMOBI
     type: url-test
     url: https://www.gstatic.com/generate_204
@@ -145,7 +131,6 @@ proxy-groups:
       - q
       - l
       - w
-      - z
 rule-providers:
   aff_l:
     type: http
