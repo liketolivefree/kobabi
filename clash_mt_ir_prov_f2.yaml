@@ -111,16 +111,17 @@ proxy-providers:
     override:
       udp: true
       skip-cert-verify: false
-  z:
+  v:
     type: http
-    url: https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/main/config/reality/reality.yaml
+    url: https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml
     interval: 21600
-    path: ./proxy-providers/z.yaml
+    path: ./proxy-providers/v.yaml
     health-check:
       enable: true
       interval: 7200
       url: https://www.gstatic.com/generate_204
       timeout: 10000
+    exclude-type: ss|http|trojan|vmess|https|anytls|tuic|socks4|socks5|hysteria2      
     override:
       udp: true
       skip-cert-verify: false
@@ -133,7 +134,7 @@ proxy-groups:
       - q
       - l
       - w
-      - z
+      - v
   - name: MMOBI
     type: url-test
     url: https://www.gstatic.com/generate_204
@@ -143,7 +144,7 @@ proxy-groups:
       - q
       - l
       - w
-      - z
+      - v
 rule-providers:
   aff:
     type: http
