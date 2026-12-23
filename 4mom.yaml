@@ -113,6 +113,20 @@ proxy-providers:
     override:
       udp: true
       skip-cert-verify: false
+  v:
+    type: http
+    url: https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml
+    interval: 3600
+    path: ./proxy-providers/v.yaml
+    health-check:
+      enable: true
+      interval: 600
+      url: https://www.gstatic.com/generate_204
+      timeout: 5000
+    exclude-type: ss|http|trojan|vmess|https|anytls|tuic|socks4|socks5|hysteria2
+    override:
+      udp: true
+      skip-cert-verify: false      
 proxy-groups:
   - name: QQOLI
     type: select
@@ -122,6 +136,7 @@ proxy-groups:
       - q
       - l
       - w
+      - v
   - name: MMOBI
     type: url-test
     url: https://www.gstatic.com/generate_204
@@ -131,6 +146,7 @@ proxy-groups:
       - q
       - l
       - w
+      - v
 rule-providers:
   aff_l:
     type: http
